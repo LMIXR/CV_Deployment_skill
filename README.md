@@ -67,14 +67,17 @@ $cv-deploy 只生成离线部署方案和配置文件，本次不执行安装或
 
 ### 安装到其他项目
 
-下载本仓库后，在**目标项目根目录**执行，替换下面的仓库路径，并保留双引号以支持含空格的路径：
+下载本仓库后，先在**目标项目根目录**检查 `.agents/skills/cv-deploy` 是否已存在。如果已有安装，将其与下载的 `cv-deployment-skills/cv-deploy` 目录进行比较，保留本地修改并按需合并更新。
+
+仅在首次安装时执行以下命令。将仓库路径替换为实际路径，并保留双引号以支持含空格的路径。只有成功新建技能目录后才会复制文件。
 
 ```sh
-mkdir -p .agents/skills
-cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy" .agents/skills/
+mkdir -p .agents/skills &&
+    mkdir .agents/skills/cv-deploy &&
+    cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
 ```
 
-如果目标项目已有同名技能，先比较并合并本地修改。其他 agent 可将整个 `cv-deploy` 目录放入其支持的技能位置，或直接读取 `SKILL.md`。主题参考资料随技能分发，可以离线阅读。
+其他 agent 可将整个 `cv-deploy` 目录放入其支持的技能位置，或直接读取 `SKILL.md`。主题参考资料随技能分发，可以离线阅读。
 
 ## 工程经验来自哪里
 

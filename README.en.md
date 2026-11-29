@@ -67,14 +67,17 @@ $cv-deploy Prepare only an offline deployment plan and configuration files. Do n
 
 ### Install it in another project
 
-Download this repository, then run the following from the **target project's root directory**, replacing the repository path and keeping the double quotes to support paths containing spaces:
+Download this repository, then check whether `.agents/skills/cv-deploy` exists under the **target project's root directory**. If the skill is already installed, compare it with the downloaded `cv-deployment-skills/cv-deploy` directory and merge the updates you need while preserving local changes.
+
+For a fresh installation only, run the following from the target project's root directory. Replace the repository path and keep the double quotes to support paths containing spaces. The copy runs only after the commands create a new skill directory.
 
 ```sh
-mkdir -p .agents/skills
-cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy" .agents/skills/
+mkdir -p .agents/skills &&
+    mkdir .agents/skills/cv-deploy &&
+    cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
 ```
 
-If the target project already has a skill with the same name, compare and merge any local changes first. For other agents, place the entire `cv-deploy` directory in their supported skill location, or have them read `SKILL.md` directly. The reference guides ship with the skill and can be read offline.
+For other agents, place the entire `cv-deploy` directory in their supported skill location, or have them read `SKILL.md` directly. The reference guides ship with the skill and can be read offline.
 
 ## Where the experience comes from
 
