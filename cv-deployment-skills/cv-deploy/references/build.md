@@ -91,7 +91,7 @@ python -m pip install --only-binary=:all: --no-index --find-links "$WHEEL_DIR" -
 | libevent / librdkafka | 在 Windows 上按应用的目标架构（x86 / x64）构建这两个库，OpenSSL 等实际需要的依赖也选用相同架构。原文 librdkafka 页提及 OpenCV 路径属于需核实内容 |
 | hiredis | 原文依赖归档 Windows Redis 分支及 Win32_Interop；仅用于指定旧项目，不能视为所有 Windows 项目的默认方案 |
 | SQL Server | 原文只有安装 `msodbcsql17` 的短记录，需结合目标发行版与应用 ODBC 接口 |
-| KDSoap / ONVIF | 用同一 Qt kit 构建 KDSoap；进一步见[视频接入](video.md) |
+| KDSoap / ONVIF | 用同一 Qt kit 构建 KDSoap；进一步见[视频接入](video.md#onvif--kdsoap) |
 
 ## 推理库
 
