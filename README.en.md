@@ -77,6 +77,8 @@ mkdir -p .agents/skills &&
     cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
 ```
 
+If `cp` fails, an immediate retry stops at `mkdir` because the destination already exists. If you confirm that the failed first installation created `.agents/skills/cv-deploy`, move the entire directory to an unused backup path outside `.agents/skills`. Correct the source path or other cause of the copy failure, then rerun the full command block from the target project's root directory. If you are unsure who created the directory, follow the comparison and merge instructions above for an existing installation.
+
 For other agents, place the entire `cv-deploy` directory in their supported skill location, or have them read `SKILL.md` directly. The reference guides ship with the skill and can be read offline.
 
 ## Where the experience comes from

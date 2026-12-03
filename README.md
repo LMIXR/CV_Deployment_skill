@@ -77,6 +77,8 @@ mkdir -p .agents/skills &&
     cp -R "/path/to/CV_Deployment_skill/cv-deployment-skills/cv-deploy/." .agents/skills/cv-deploy/
 ```
 
+如果 `cp` 失败，直接重试会停在 `mkdir`，因为目标目录已存在。确认 `.agents/skills/cv-deploy` 是本次失败的首次安装新建的目录后，将整个目录移到 `.agents/skills` 之外一个尚不存在的备份路径。修正源路径或其他复制失败原因，再从目标项目根目录重新执行整段命令。如果无法确认目录来源，按上文已有安装的方式比较并合并。
+
 其他 agent 可将整个 `cv-deploy` 目录放入其支持的技能位置，或直接读取 `SKILL.md`。主题参考资料随技能分发，可以离线阅读。
 
 ## 工程经验来自哪里
