@@ -18,8 +18,8 @@
 ```sh
 cmake -S "$SOURCE_DIR" -B "$BUILD_DIR" \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX"
-cmake --build "$BUILD_DIR" --parallel "$BUILD_JOBS"
+    -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX" &&
+cmake --build "$BUILD_DIR" --parallel "$BUILD_JOBS" &&
 cmake --install "$BUILD_DIR"
 ```
 
