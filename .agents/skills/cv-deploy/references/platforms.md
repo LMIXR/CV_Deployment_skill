@@ -9,7 +9,7 @@
 | Ubuntu x86_64 | 16.04 / 18.04 / 20.04 / 22.04 的不同系统、驱动和编译记录 | 先识别发行版，再选软件源、包名和编译器 |
 | Jetson Nano / TX2 / Xavier NX | JetPack 入口、USB / NVMe 根文件系统、Qt、PyTorch、风扇与功耗模式 | ARM64 与 L4T / JetPack 单独处理，不能套用桌面 NVIDIA 安装包 |
 | CentOS | FFmpeg、数据库、Redis、JDK / Tomcat，包含 el7 包 | 固定目标发行版与架构；旧第三方源只作为复现线索 |
-| Windows | Qt MSVC / MinGW、C++ 库、FFmpeg CUDA、服务和打包 | 位数、MSVC 工具集、运行库、Qt kit 保持一致 |
+| Windows | Qt MSVC / MinGW、C++ 库、FFmpeg CUDA、服务和打包 | 依赖架构与目标 Qt kit 保持一致。MSVC kit 使用匹配的 MSVC 工具集和运行库，MinGW kit 使用配套的 MinGW 工具链和运行库 |
 | macOS | Qt 数据库插件、MongoDB 驱动、yaml-cpp、ZeroMQ、Jenkins | 原路径主要为旧 Intel 环境；先识别 arm64 / x86_64 和实际工具前缀 |
 | 树莓派 | Ubuntu 镜像、SSH、Netplan Wi-Fi | 确认型号与系统位数；没有完整 GPU 推理方案记录 |
 | RK3399 | 厂商刷机入口和设备识别操作、SSH | 确认具体开发板；原文不提供完整 NPU / 推理 SDK 流程 |
