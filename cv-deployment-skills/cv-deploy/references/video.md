@@ -19,7 +19,7 @@
 原文桌面 NVIDIA 构建关系为：汇编工具 / 编码库 → nv-codec-headers → FFmpeg。仅安装当前功能需要的库。
 
 - x264 / x265 用于相应软件编码需求；仅解码或流复制不自动要求重新编译它们。
-- `PKG_CONFIG_PATH` 指向依赖前缀的 `lib/pkgconfig`。头文件、链接库、运行时库三条路径分别处理。
+- 确认所需依赖的 `.pc` 文件实际安装在哪些目录，例如依赖前缀下的 `lib/pkgconfig`、`lib64/pkgconfig` 或 `lib/<目标架构三元组>/pkgconfig`。将当前搜索路径中缺少的实际目录加入 FFmpeg `configure` 环境的 `PKG_CONFIG_PATH`，保留已有且仍需要的条目。配置前用 `configure` 将使用的同一个 pkg-config 工具和搜索环境查询所需模块，确认能找到预期版本。头文件、链接库、运行时库三条路径分别处理。
 - 原文包含 FFmpeg 3.4.8 / 4.3.1、nv-codec-headers 9.1、x264 152 的组合记录；它们是旧项目线索，不能据此断言其他版本都不兼容。
 - `nvenc requested but not found` 先看 configure 日志，定位 headers、API 版本、驱动要求及工具链。不要先重装整个 CUDA。
 - 选择共享 / 静态、CUDA / NVENC / CUVID / NPP 等选项时读取该版本帮助和构建约束。原文 `--enable-gpl`、`--enable-nonfree` 由所选依赖与发布要求决定，不能无条件加上。
