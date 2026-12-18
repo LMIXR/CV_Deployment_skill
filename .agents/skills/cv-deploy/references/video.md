@@ -2,6 +2,11 @@
 
 来源：`qt/ubuntu/ffmpeg.md`、`qt/windows/ffmpeg.md`、`qt/centos/ffmpeg.md`、`qt/ubuntu/gst-rtsp-server.md`、`qt/ubuntu/media.md`、`qt/*/onvif.md`、`流媒体/GB28181.md` 及服务脚本；见[来源索引](source-index.md)。
 
+## 章节导航
+
+- [先明确数据路径](#先明确数据路径) · [FFmpeg 编译](#ffmpeg-编译) · [GStreamer 与 RTSP server](#gstreamer-与-rtsp-server)
+- [ONVIF / KDSoap](#onvif--kdsoap) · [GB28181：WVP + ZLMediaKit](#gb28181wvp--zlmediakit) · [按症状缩小范围](#按症状缩小范围)
+
 ## 先明确数据路径
 
 区分以下环节，再定位用户要改变的部分：
