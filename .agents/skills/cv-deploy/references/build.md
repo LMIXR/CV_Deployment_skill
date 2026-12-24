@@ -54,12 +54,23 @@ cmake --install "$BUILD_DIR"
 - 使用目标解释器的 `python -m pip`，项目有虚拟环境时直接复用。服务的解释器绝对路径必须指向同一环境；原文记录了用户安装包与 root 服务看不到同一 site-packages 的问题。
 - Python 源码编译前准备 zlib、OpenSSL、xz 等所需开发依赖；使用独立前缀，不替换操作系统依赖的 Python。
 - PyTorch 的 torch / torchvision / torchaudio、Python ABI、CPU / CUDA 构建需成套选择。原文包含不同版本组合，不能将其拼成一份依赖文件。
-- 离线经验是先下载 wheel 及依赖，再从本地安装。尽量在匹配目标的环境收集；跨平台下载须指定目标平台、Python 版本、实现与 ABI。
+- 离线经验是先下载 wheel 及依赖，再从本地安装。每个目标环境分别解析依赖并收集 wheel。
 
-下面采用仅 wheel 的准备流程，要求需求文件及其依赖可解析为兼容 wheel。`--only-binary=:all:` 使缺少兼容 wheel 的包在下载阶段报错；只有下载完整成功后才转入离线安装。
+在与目标操作系统、架构、Python 版本、实现和 ABI 匹配的联网环境中，确认依赖所用的环境标记值与目标一致。在 `REQUIREMENTS_FILE` 中保留项目选用的 extras 和版本约束，使用该环境的解释器运行下面的命令，让 pip 按目标环境标记解析直接依赖及各层 wheel 的 `Requires-Dist`，收集完整的依赖闭包。`--only-binary=:all:` 使缺少兼容 wheel 的包在下载阶段报错；只有下载完整成功后才转入离线安装。
 
 ```sh
 python -m pip download --only-binary=:all: --dest "$WHEEL_DIR" -r "$REQUIREMENTS_FILE"
+```
+
+跨平台下载时，`--platform`、`--python-version`、`--implementation` 和 `--abi` 用于筛选兼容候选，不能保证 pip 按目标环境求值所有依赖标记。例如，在 Linux 上为 Windows 下载时，可能漏掉带 `sys_platform == 'win32'` 标记的传递依赖。
+
+若必须在异平台收集，先从上述匹配环境的解析结果导出目标专用清单。逐项列出已选定的全部直接依赖和传递依赖，固定版本或指定确切的 wheel 引用，保留适用的哈希约束。只保留目标环境及所选 extras 需要的条目，去掉已求值的条件标记，避免下载机再次按本机环境过滤。将清单路径设为 `TARGET_REQUIREMENTS_FILE`，按目标设置以下四个兼容性参数，用 `--no-deps` 逐项下载。没有完整的目标解析结果时，先在匹配环境中完成解析，不凭跨平台下载成功判定依赖齐全。
+
+```sh
+python -m pip download --only-binary=:all: --no-deps \
+    --platform "$TARGET_PLATFORM" --python-version "$TARGET_PYTHON_VERSION" \
+    --implementation "$TARGET_IMPLEMENTATION" --abi "$TARGET_ABI" \
+    --dest "$WHEEL_DIR" -r "$TARGET_REQUIREMENTS_FILE"
 ```
 
 `--no-index` 只禁用包索引，`--find-links` 只提供候选位置。即使需求文件中的 URL 已改成本地路径，pip 在解析依赖时仍可能访问 wheel 的 `Requires-Dist` 元数据中声明的远程直接引用。
