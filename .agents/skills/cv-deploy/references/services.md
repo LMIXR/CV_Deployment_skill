@@ -2,6 +2,11 @@
 
 来源：`mysql/`、`mongo/`、`redis/`、`minio/`、`kafka/`、`flume/`、`tomcat/` 与相应 `docker/` 笔记；见[来源索引](source-index.md)。只有 CV 应用实际依赖某项服务时才引入。
 
+## 章节导航
+
+- [共同决策](#共同决策) · [MySQL](#mysql) · [MongoDB](#mongodb) · [Redis](#redis)
+- [MinIO](#minio) · [Kafka 与 Flume](#kafka-与-flume) · [JDK / Tomcat](#jdk--tomcat)
+
 ## 共同决策
 
 优先读应用已有连接配置，确定服务版本、网络地址、持久化目录、运行用户和认证方式。区分服务端安装、客户端工具、语言驱动与 Qt 插件；应用报告“driver not loaded”时不先重装数据库。
