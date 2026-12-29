@@ -59,8 +59,10 @@ WantedBy=multi-user.target
 
 systemd 会在 `ExecStart=` 中展开百分号说明符。要把字面量 `%` 传给应用，在 unit 中写成 `%%`，即使参数已加引号也需要转义。例如，直接运行 FFmpeg 时，`-strftime 1` 使用 `frame-%Y%m%d.png`；放进 unit 后，写成下面这样，让 FFmpeg 收到原来的日期格式。按实际部署调整可执行文件、输入和输出目录，并确保服务用户能写入输出目录。
 
+本例每天只保留一张截图。同一天重复抓拍或自动重试时，`-y` 允许 FFmpeg 无需交互确认就覆盖当天的同名文件。仅在允许覆盖时使用此策略，并预先准备服务专用的输出目录。若需保留每次抓拍结果，应为每次运行分配唯一的输出路径，包括同一秒内的重试。
+
 ```ini
-ExecStart=/usr/bin/ffmpeg -hide_banner -loglevel error -f lavfi -i color=size=16x16:rate=1 -frames:v 1 -threads 1 -f image2 -strftime 1 "/tmp/frame-%%Y%%m%%d.png"
+ExecStart=/usr/bin/ffmpeg -hide_banner -loglevel error -y -f lavfi -i color=size=16x16:rate=1 -frames:v 1 -threads 1 -f image2 -strftime 1 "/var/lib/cv-capture/frame-%%Y%%m%%d.png"
 ```
 
 生成 unit 与实际启用服务分开处理。任务授权部署时执行所需安装、daemon reload 和启动；只有用户要求开机启动时或任务已明确包含自启动才 enable。记录实际操作，不把生成配置描述成服务已经运行。
